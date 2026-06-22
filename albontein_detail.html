@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알본틴 상세페이지</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:#fff;color:#111;max-width:800px;margin:0 auto}
+
+/* 퀘스트 라벨 */
+.quest-label{background:#111;color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:6px 14px;display:inline-block;margin-bottom:10px}
+.quest-desc{font-size:13px;color:#555;line-height:1.8;padding:16px 20px;background:#f8f8f8;border-left:3px solid #c8102e;margin-bottom:0}
+.quest-desc strong{color:#c8102e}
+
+/* 섹션 */
+.section{padding:0;margin-bottom:0}
+.section img{width:100%;display:block}
+
+/* 인트로 */
+.intro{background:#e8e8e8;padding:60px 30px;text-align:center}
+.intro h1{font-size:36px;font-weight:900;margin-bottom:20px}
+.intro .bracket{color:#4a7de8;font-size:18px;font-weight:700;margin-bottom:16px}
+.intro p{font-size:15px;line-height:1.8;color:#333;margin-bottom:12px}
+.intro .dots{font-size:20px;color:#666;margin:20px 0}
+.intro .cta{font-size:22px;font-weight:900}
+.intro .cta span{color:#4a7de8}
+
+/* 공공의 적 */
+.enemy{padding:50px 30px;background:#fff}
+.enemy-text{font-size:15px;line-height:2;color:#222}
+.enemy-text p{margin-bottom:10px}
+.enemy-text .highlight{font-weight:700;color:#111}
+.enemy-cta{margin-top:30px;padding:20px;background:#111;color:#fff;text-align:center;font-size:15px;font-weight:700;line-height:1.8}
+
+/* 설득 문구 */
+.persuade{padding:50px 30px;background:#f5f5f5}
+.persuade-text{font-size:15px;line-height:2.2;color:#222;text-align:center}
+.persuade-text .big{font-size:22px;font-weight:900;display:block;margin-bottom:20px}
+
+/* ESS + 자랑 */
+.ess{padding:40px 30px;background:#fff}
+.ess-title{font-size:18px;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #111}
+.ess-item{margin-bottom:24px}
+.ess-item h4{font-size:14px;font-weight:700;margin-bottom:8px;color:#c8102e}
+.ess-item ul{padding-left:18px}
+.ess-item ul li{font-size:13px;color:#444;line-height:1.9;margin-bottom:4px}
+.ess-key{font-size:13px;color:#888;margin-top:8px;font-style:italic}
+
+/* 이미지 섹션 */
+.img-section{position:relative}
+.img-caption{padding:16px 20px;background:#f8f8f8;border-left:3px solid #c8102e;font-size:13px;color:#555;line-height:1.8}
+.img-caption strong{color:#c8102e}
+
+/* 구매 */
+.buy{padding:40px 30px;background:#fff}
+.buy-title{font-size:22px;font-weight:900;text-align:center;margin-bottom:24px}
+.buy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.buy-card{border:1px solid #ddd;padding:20px 12px;text-align:center;border-radius:4px}
+.buy-card.best{border:2px solid #c8102e}
+.buy-badge{background:#c8102e;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;display:inline-block;margin-bottom:8px;border-radius:2px}
+.buy-box{font-size:18px;font-weight:900;margin-bottom:4px}
+.buy-sub{font-size:12px;color:#888;margin-bottom:12px}
+.buy-original{font-size:12px;color:#aaa;text-decoration:line-through;margin-bottom:4px}
+.buy-price{font-size:22px;font-weight:900;color:#c8102e;margin-bottom:8px}
+.buy-discount{background:#fff0f0;color:#c8102e;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.buy-per{font-size:11px;color:#888}
+
+/* Q&A */
+.qna{padding:40px 30px;background:#f8f8f8}
+.qna-title{font-size:18px;font-weight:700;margin-bottom:20px}
+.qna-item{margin-bottom:20px;background:#fff;border-radius:4px;overflow:hidden}
+.qna-q{background:#111;color:#fff;padding:14px 18px;font-size:14px;font-weight:700}
+.qna-a{padding:14px 18px;font-size:13px;color:#444;line-height:1.8}
+.qna-strategy{font-size:11px;color:#c8102e;margin-top:6px;font-weight:700}
+
+/* 환불 */
+.refund{padding:40px 30px;background:#fff}
+.refund-title{font-size:18px;font-weight:700;margin-bottom:16px}
+.refund-list li{font-size:13px;color:#444;line-height:1.9;margin-bottom:6px;padding-left:16px;position:relative}
+.refund-list li::before{content:"→";position:absolute;left:0;color:#c8102e;font-size:11px;top:3px}
+.refund-strategy{margin-top:12px;padding:12px 16px;background:#fff0f0;font-size:12px;color:#c8102e;border-radius:4px}
+
+/* 구분선 */
+.divider{height:8px;background:#f0f0f0}
+
+@media(max-width:600px){
+  .buy-grid{grid-template-columns:1fr}
+  .intro h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- QUEST 1: ESS 파악 - 리뷰 이미지 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 1</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">ESS 파악 — 마른 사람들이 증량 제품 살 때 가장 먼저 보는 것</div>
+  </div>
+  <div class="quest-desc">
+    마른 사람들은 광고 문구보다 <strong>눈으로 확인되는 변화</strong>를 먼저 봅니다.<br>
+    비포애프터 사진, 체중 변화, 인바디 수치 — 말이 아닌 증거가 구매를 만듭니다.<br>
+    소비자의 핵심 질문 → <strong>"나 같은 마른 사람도 진짜 바뀐 사람이 있나?"</strong>
+  </div>
+  <img src="1782162345095_image.png" alt="실제 구매자 후기">
+  <img src="1782162358646_image.png" alt="실제 구매자 후기 2">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 2: 후광 마케팅 - 인트로 전 밀어내기 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 2 · 후광 마케팅</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">밀어내기 전략 — 타겟을 좁혀서 신뢰를 높이는 방식</div>
+  </div>
+  <div class="quest-desc">
+    "사지 마세요"라고 말하면 오히려 사고 싶어집니다.<br>
+    정상체중 이상인 분들을 먼저 밀어냄으로써 <strong>마른 사람들의 공감과 구매 의지</strong>를 자극합니다.
+  </div>
+  <div class="intro">
+    <h1>죄송합니다</h1>
+    <div class="bracket">[ 정력가, 알파남, 능력남 ]</div>
+    <p>해당하시는 분들은 구매하지 말아주세요.</p>
+    <p style="font-size:14px;color:#555">이미 근육 잘 붙는 분, 파우더 잘 드시는 분,<br>체중 걱정 없는 분은 사지 않으셔도 됩니다.</p>
+    <p style="font-size:14px;color:#555;margin-top:8px">그분들까지 사용한다면,<br>정작 필요한 분들께 돌아갈 물량이 없어집니다.</p>
+    <div class="dots">· · ·</div>
+    <p style="font-size:16px">이젠, 우리가</p>
+    <div class="cta">강한 <span>능력남</span>이 될 차례입니다.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 3: 공공의 적 마케팅 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 3 · 공공의 적 마케팅</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">공공의 적을 만들어 소비자와 같은 편이 되는 전략</div>
+  </div>
+  <div class="quest-desc">
+    공공의 적 → <strong>좋은 사람으로만 남기를 바랐던 사람들</strong><br>
+    마른 남자가 살찌고 싶은 건 몸무게가 아니라 <strong>선택받고 싶은 마음</strong>이라는 것을 찌릅니다.
+  </div>
+  <div class="enemy">
+    <div class="enemy-text">
+      <p class="highlight">한 번이 아니었습니다.</p>
+      <p>매번 좋은 사람이었고.<br>매번 편한 사람이었고.<br>매번 선택받지 못했습니다.</p>
+      <p>옆에 서면 달랐습니다.<br>넓은 어깨. 차오른 팔뚝. 걸을 때 느껴지는 무게감.</p>
+      <p>가까운 것과 끌리는 것은 다릅니다.<br>좋은 사람과 남자는 다릅니다.</p>
+    </div>
+    <div class="enemy-cta">
+      좋은 사람으로만 남아 있던 시간.<br>
+      알본틴이 끝냅니다.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 4: 비애 마케팅 - 설득 문구 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 4 · 비애 마케팅</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">소비자의 실패 경험을 공감하고 해결책을 제시하는 전략</div>
+  </div>
+  <div class="quest-desc">
+    파우더 실패 경험을 건드려 <strong>"의지 문제가 아니라 방식 문제"</strong>라는 인식 전환을 만듭니다.<br>
+    소비자 스스로 "나 얘기네"라고 느끼게 하는 것이 핵심입니다.
+  </div>
+  <div class="persuade">
+    <div class="persuade-text">
+      <span class="big">주변은 다 바뀌는데,<br>왜 당신만 그대로입니까.</span>
+      <p>파우더 몇 통째입니까.<br>첫 통이 언제인데, 지금 몸이 그때와 다릅니까.</p>
+      <br>
+      <p>운동도 함. 큰 통도 삼. 억지로 비움.<br>그런데 몸은 그대로.</p>
+      <br>
+      <p style="font-weight:700">문제는 의지가 아니었음.<br>출발점이 틀렸던 것.</p>
+      <br>
+      <p style="font-size:13px;color:#888">파우더가 싼 건 이유가 있습니다. 만들기 쉬우니까.<br>알본틴이 액상 캡슐인 것도 이유가 있습니다. 당신이 또 실패하지 않게 하려고.</p>
+      <br>
+      <p style="font-weight:700;font-size:17px">알본틴. 출발점부터 바꾸십시오.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 1 확장: ESS 2~4 + 자랑 에센스 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 1 · ESS + 자랑 에센스</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">시장 본질 분석 + 알본틴의 차별화 포인트</div>
+  </div>
+  <div class="ess">
+    <div class="ess-title">마른 사람들이 증량 제품에서 보는 것</div>
+
+    <div class="ess-item">
+      <h4>ESS 2. 꾸준히 먹을 수 있냐</h4>
+      <ul>
+        <li>타 먹는 과정의 번거로움</li>
+        <li>쉐이커 세척 부담</li>
+        <li>한 번에 먹어야 하는 양의 부담</li>
+        <li>매일 반복 시 맛에 대한 질림</li>
+        <li>섭취 후 속 더부룩함</li>
+      </ul>
+      <div class="ess-key">핵심 질문 → "이번엔 중간에 안 끊기고 먹을 수 있나?"</div>
+    </div>
+
+    <div class="ess-item">
+      <h4>ESS 3. 증량에 맞는 영양 스펙</h4>
+      <ul>
+        <li>칼로리, 단백질 함량 확인</li>
+        <li>탄수화물 구성 (당류 위주 여부)</li>
+        <li>운동 후 섭취 적합성</li>
+      </ul>
+      <div class="ess-key">핵심 질문 → "이거 먹으면 내가 부족한 영양을 채울 수 있나?"</div>
+    </div>
+
+    <div class="ess-item">
+      <h4>ESS 4. 실패 리스크</h4>
+      <ul>
+        <li>큰 통 구매 후 방치 경험</li>
+        <li>광고와 실제 효과의 괴리 경험</li>
+        <li>처음부터 대용량 구매에 대한 부담</li>
+      </ul>
+      <div class="ess-key">핵심 질문 → "이번에도 사놓고 실패하면 어떡하나?"</div>
+    </div>
+
+    <div style="height:1px;background:#eee;margin:24px 0"></div>
+    <div class="ess-title">알본틴 자랑 에센스</div>
+
+    <div class="ess-item">
+      <h4>1. 파우더 부담 제거</h4>
+      <ul><li>타지 않음. 흔들지 않음. 쉐이커 세척 없음. 그냥 삼킴.</li></ul>
+    </div>
+    <div class="ess-item">
+      <h4>2. 알부민 기반 흡수 루틴</h4>
+      <ul><li>알부민 부족 시 아무리 먹어도 몸에 비축 불가. 알본틴은 거기서 시작.</li></ul>
+    </div>
+    <div class="ess-item">
+      <h4>3. 고칼로리 폭탄이 아닌 루틴 설계</h4>
+      <ul><li>많이 먹이는 제품이 아닌, 잘 흡수되는 루틴 제품.</li></ul>
+    </div>
+    <div class="ess-item">
+      <h4>4. 현실 가성비</h4>
+      <ul><li>큰 통 방치 vs 끝까지 챙겨 먹는 루틴. 진짜 가성비는 끝까지 먹는 것.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 2 후광: 4차 완판 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 2 · 후광 마케팅 — 완판 횟수</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">별도 광고 없이 입소문만으로 완판 → "검증된 제품이구나" 신뢰</div>
+  </div>
+  <img src="1_4차완판.png" alt="4차 완판">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 2 후광: 유튜브 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 2 · 후광 마케팅 — 해외 의학 채널</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">구독자 71.2만 의학 채널에서 알부민 확인 → "광고가 아닌 전문가가 먼저 다룬 성분"</div>
+  </div>
+  <img src="4.png" alt="Medical Centric Podcast 유튜브">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 2 후광: PRLog -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 2 · 후광 마케팅 — 해외 보도자료</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">미국 뉴욕 PRLog 플랫폼 소개 → "해외에서도 인정받은 브랜드"</div>
+  </div>
+  <img src="3_.png" alt="PRLog 해외 보도자료">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 2 후광: 논문 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 2 · 후광 마케팅 — 논문 근거</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">알부민은 단백질 영양 설계와 흡수 효율 관점에서 주목받는 성분 → "마케팅이 아닌 과학이 먼저 증명"</div>
+  </div>
+  <img src="2_논문.png" alt="알부민 논문">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 7: 플레이팅 마케팅 - 흡수 시각화 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 7 · 플레이팅 마케팅 — 흡수 시각화</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">알부민 분자가 장에서 근육세포까지 전달되는 과정 시각화 → "눈으로 보이니까 진짜 흡수되는 제품이구나"</div>
+  </div>
+  <img src="ChatGPT_Image_2026년_6월_23일_오전_04_31_13.png" alt="알부민 흡수 시각화">
+  <div class="quest-desc" style="margin:0">
+    <strong>제지방동화체 (L.M.A.C. : Lean Mass Anabolic Complex)</strong><br>
+    체내 단백질(protein)의 소화흡수(digestion & absorption), 아미노산 대사(amino acid metabolism), 단백질 동화작용(protein anabolism) 및 양성 질소균형(positive nitrogen balance)을 통해 제지방량(lean body mass) 형성 흐름에 관여하는 복합 성분군.<br><br>
+    <strong>단백동화체 (P.A.C. : Protein Anabolic Complex)</strong><br>
+    알부민(albumin) 기반 단백 영양소가 체내 소화흡수를 거쳐 아미노산 대사, 단백질 합성, 질소 균형 흐름에 관여하도록 설계된 마른 체형 맞춤 복합 성분군.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 7: 플레이팅 마케팅 - 제조사 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 7 · 플레이팅 마케팅 — 제조사 신뢰</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">1999년 출범, 25년 제조 노하우, GMP 기준 설비 → "검증된 곳에서 만든 제품"</div>
+  </div>
+  <img src="스크린샷_2026-06-23_054440.png" alt="제조사 설비">
+  <img src="2.png" alt="협력사 로고">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 8: 개입 마케팅 - 환불 보장 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 8 · 개입 마케팅 — 환불 보장</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">빈병이어도 100% 환불 → "어차피 환불되니까 한번 써보자" 구매 허들 제거</div>
+  </div>
+  <img src="환불.png" alt="환불 보장">
+  <img src="환불규정.png" alt="환불 규정 상세">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 8: 개입 마케팅 - 다수 구매 할인 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 8 · 개입 마케팅 — 다수 구매 할인</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">많이 살수록 박스당 단가 낮아짐 → "꾸준히 먹을 거 많이 사는 게 이득" 객단가 올리기</div>
+  </div>
+  <img src="다수구입_할인.png" alt="구성별 구매 혜택">
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 8: 개입 마케팅 - 환불 규정 분석 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 8 · 개입 마케팅 — 환불 규정 분석</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">표면은 100% 환불, 실제는 조건 충족 시에만 가능 → 환불 어렵게 만드는 장치</div>
+  </div>
+  <img src="환불_규정.png" alt="교환 및 환불 안내">
+  <div class="refund" style="padding:20px">
+    <div class="refund-title">환불 어렵게 만드는 장치 분석</div>
+    <ul class="refund-list">
+      <li>30일간 사용 필수 → 쓰다 보면 포기하거나 효과 체감</li>
+      <li>15회 이상 섭취 사진 필수 → 번거로움으로 포기 유도</li>
+      <li>전후 사진 필수 → 처음부터 안 찍으면 환불 불가</li>
+      <li>30일 후 3일 이내 신청 → 기간 놓치면 환불 불가</li>
+      <li>1개 개봉에 한해서만 환불 → 2개 이상 개봉 시 만족으로 간주</li>
+      <li>환불 시 배송비 5,000~10,000원 부과 → 소액 구매자 환불 실익 없음</li>
+    </ul>
+    <div class="refund-strategy">"환불된다"고 사게 만들고 "조건"으로 실제 환불은 어렵게 만드는 구조</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUEST 9: 구매 가속 장치 - Q&A -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 9 · 구매 가속 장치 — Q&A</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">Q&A는 단순 답변이 아닌 구매 욕구를 자극하는 마케팅 장치</div>
+  </div>
+  <img src="환불_큐엔에이.png" alt="Q&A 환불">
+  <div class="qna">
+    <div class="qna-title">구매 가속 Q&A</div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 파우더랑 효과가 같나요?</div>
+      <div class="qna-a">파우더는 칼로리를 넣는 방식이고, 알본틴은 흡수 루틴부터 잡는 방식이라 출발점이 다릅니다. 파우더 드시다가 오신 분들이 가장 많이 놀라시는 부분입니다.<div class="qna-strategy">→ 전략: 차별화 + 경쟁자 은근히 깎기</div></div>
+    </div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 품절되면 얼마나 기다려야 하나요?</div>
+      <div class="qna-a">생산량을 늘리고 있지만 마른 체형 분들 사이에서 입소문이 빠르게 퍼져 재고 확보가 쉽지 않습니다. 고객센터에 문의 주시면 다음 입고 일정 안내해 드립니다.<div class="qna-strategy">→ 전략: 희소성 + 입소문 암시</div></div>
+    </div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 한 사람이 여러 개 살 수 있나요?</div>
+      <div class="qna-a">되파는 분들이 생겨 1인당 6개 이하로 제한하고 있습니다. 양해 부탁드립니다.<div class="qna-strategy">→ 전략: 인기 암시 + 희소성</div></div>
+    </div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 부작용 있나요?</div>
+      <div class="qna-a">문제가 생기면 이유 묻지 않고 100% 환불입니다. 그만큼 자신 있습니다.<div class="qna-strategy">→ 전략: 신뢰 + 자신감</div></div>
+    </div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 운동 안 해도 효과 있나요?</div>
+      <div class="qna-a">운동과 함께 드시면 더 좋지만, 운동할 시간이 없는 분들이 먼저 루틴 잡는 용도로 드시는 경우도 많습니다. 몸이 받아들일 준비부터 하는 게 먼저니까요.<div class="qna-strategy">→ 전략: 구매 허들 낮추기 + 타겟 확장</div></div>
+    </div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 얼마나 먹어야 효과가 나오나요?</div>
+      <div class="qna-a">개인차가 있지만 빠른 분은 2주차부터 체감하신다고 합니다. 최소 한 달은 드셔야 변화를 느끼실 수 있어서 첫 구매 시 두 달치 구매를 권장드립니다.<div class="qna-strategy">→ 전략: 기대감 조성 + 객단가 올리기</div></div>
+    </div>
+
+    <div class="qna-item">
+      <div class="qna-q">Q. 미성년자도 먹을 수 있나요?</div>
+      <div class="qna-a">고등학생 아들 살 찌우려고 사주셨다는 부모님 문의가 많습니다. 일반 건강식품이라 큰 문제는 없지만 전문가 상담 후 드시길 권장드립니다.<div class="qna-strategy">→ 전략: 타겟 확장 + 신뢰감</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 구매 가속 장치 텍스트 -->
+<div class="section">
+  <div style="padding:16px 20px;background:#111;color:#fff">
+    <span class="quest-label">QUEST 9 · 구매 가속 장치</span>
+    <div style="font-size:14px;color:#ccc;margin-top:4px">희소성, 긴급성, 완판 횟수로 지금 당장 사야 한다는 심리 자극</div>
+  </div>
+  <div style="padding:30px;background:#f8f8f8">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+      <div style="background:#fff;padding:16px;border:1px solid #eee;border-radius:4px">
+        <div style="font-size:11px;font-weight:700;color:#c8102e;margin-bottom:6px;letter-spacing:1px">수량 제한</div>
+        <div style="font-size:13px;color:#333;line-height:1.7">마른 체형 고객 우선 공급을 위해 1인당 6개월치 이상 구매 불가.</div>
+        <div style="font-size:11px;color:#888;margin-top:6px">→ 되파는 사람 막는 척 + 희소성</div>
+      </div>
+      <div style="background:#fff;padding:16px;border:1px solid #eee;border-radius:4px">
+        <div style="font-size:11px;font-weight:700;color:#c8102e;margin-bottom:6px;letter-spacing:1px">완판 횟수</div>
+        <div style="font-size:13px;color:#333;line-height:1.7">알본틴 7차 완판. 8차 물량 현재 소진 중.</div>
+        <div style="font-size:11px;color:#888;margin-top:6px">→ 검증된 제품이라는 신뢰 암시</div>
+      </div>
+      <div style="background:#fff;padding:16px;border:1px solid #eee;border-radius:4px">
+        <div style="font-size:11px;font-weight:700;color:#c8102e;margin-bottom:6px;letter-spacing:1px">리뉴얼 예정</div>
+        <div style="font-size:13px;color:#333;line-height:1.7">재고 소진 후 성분 업그레이드 리뉴얼 진행 예정. 지금 버전이 마지막일 수 있음.</div>
+        <div style="font-size:11px;color:#888;margin-top:6px">→ 지금 안 사면 못 산다는 압박</div>
+      </div>
+      <div style="background:#fff;padding:16px;border:1px solid #eee;border-radius:4px">
+        <div style="font-size:11px;font-weight:700;color:#c8102e;margin-bottom:6px;letter-spacing:1px">시간 압박</div>
+        <div style="font-size:13px;color:#333;line-height:1.7">마른 체형 인식 개선 캠페인 기념 2주간 한정 할인 이벤트 진행 중.</div>
+        <div style="font-size:11px;color:#888;margin-top:6px">→ 지금 당장 사야 한다는 긴급성</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
